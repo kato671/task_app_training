@@ -6,6 +6,7 @@
 </head>
 <body>
 <h1>課題詳細</h1>
+<a href="./list.html" th:href="@{/tasks}">課題一覧に戻る</a>
 <div>
     <h2 th:text="${task.title}">(title)</h2>
     <p th:text="${task.description}">(description)</p>
