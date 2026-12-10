@@ -12,4 +12,8 @@ public class TaskService {
     public List<TaskEntity> findAll() {
         return taskMapper.findAll();
     }
+
+    public TaskEntity findById(long taskId) {
+        return taskMapper.findById(taskId);
+    }
 }

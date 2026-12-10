@@ -28,12 +28,8 @@ public class TaskController {
 
     @GetMapping("/{taskId}")
     public String showDetail(@PathVariable("taskId") long taskId, Model model) {
-        var dummyEntity = new TaskEntity (
-                1,"a","a","TODO",
-                LocalDate.of(2026,12,31),
-                LocalDateTime.of(2026,12,10,0,0)
-        );
-        model.addAttribute("task", dummyEntity);
+
+        model.addAttribute("task", taskService.findById(taskId));
         return "tasks/detail";
     }
 }
