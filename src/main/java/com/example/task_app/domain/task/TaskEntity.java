@@ -3,10 +3,17 @@ package com.example.task_app.domain.task;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 
+import java.time.LocalDate;
+import java.time.LocalDateTime;
+
+
 @AllArgsConstructor
 @Data
 public class TaskEntity {
     private int id;
-    private String summary;
+    private String title;
     private String description;
+    private String status;
+    private LocalDate dueDate;
+    private LocalDateTime createdAt;
 }
