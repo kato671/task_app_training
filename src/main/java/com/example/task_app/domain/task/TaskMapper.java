@@ -11,5 +11,5 @@ public interface TaskMapper {
     List<TaskEntity> findAll();
 
     @Select("SELECT * FROM tasks WHERE id = #{taskId}")
-    TaskEntity findById(long taskId);
+    TaskEntity findById(int taskId);
 }

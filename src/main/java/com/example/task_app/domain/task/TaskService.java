@@ -13,7 +13,7 @@ public class TaskService {
         return taskMapper.findAll();
     }
 
-    public TaskEntity findById(long taskId) {
+    public TaskEntity findById(int taskId) {
         return taskMapper.findById(taskId);
     }
 }

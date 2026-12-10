@@ -23,7 +23,7 @@ public class TaskController {
     }
 
     @GetMapping("/{taskId}")
-    public String showDetail(@PathVariable("taskId") long taskId, Model model, RedirectAttributes ra) {
+    public String showDetail(@PathVariable("taskId") int taskId, Model model, RedirectAttributes ra) {
 
         TaskEntity task = taskService.findById(taskId);
 
