@@ -30,11 +30,13 @@ public class TaskController {
     public String showDetail(@PathVariable("taskId") long taskId, Model model) {
 
         TaskEntity task = taskService.findById(taskId);
+
         if (task == null) {
             return "redirect:/tasks";
-        } else {
-            model.addAttribute("task", task);
-            return "tasks/detail";
         }
+
+        model.addAttribute("task", task);
+        return "tasks/detail";
+
     }
 }
