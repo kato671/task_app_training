@@ -29,7 +29,12 @@ public class TaskController {
     @GetMapping("/{taskId}")
     public String showDetail(@PathVariable("taskId") long taskId, Model model) {
 
-        model.addAttribute("task", taskService.findById(taskId));
-        return "tasks/detail";
+        TaskEntity task = taskService.findById(taskId);
+        if (task == null) {
+            return "redirect:/tasks";
+        } else {
+            model.addAttribute("task", task);
+            return "tasks/detail";
+        }
     }
 }
