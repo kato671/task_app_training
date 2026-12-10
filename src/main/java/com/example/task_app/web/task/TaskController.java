@@ -8,6 +8,7 @@ import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 @Controller
 @RequestMapping("/tasks")
@@ -22,11 +23,12 @@ public class TaskController {
     }
 
     @GetMapping("/{taskId}")
-    public String showDetail(@PathVariable("taskId") long taskId, Model model) {
+    public String showDetail(@PathVariable("taskId") long taskId, Model model, RedirectAttributes ra) {
 
         TaskEntity task = taskService.findById(taskId);
 
         if (task == null) {
+            ra.addFlashAttribute("errorMessage", "指定されたIDは存在しません。");
             return "redirect:/tasks";
         }
 
