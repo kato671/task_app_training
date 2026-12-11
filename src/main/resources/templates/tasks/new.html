@@ -11,22 +11,22 @@
     </header>
 
     <main>
-        <form action="/tasks" th:action="@{/tasks}" method="post" th:method="post">
+        <form action="/tasks" th:action="@{/tasks}" method="post" th:method="post" th:object="${taskForm}">
             <label for="title">タスク名:</label>
-            <input type="text" id="title" name="title" required>
+            <input type="text" id="title" name="title" th:field="*{title}" required>
             <br>
             <label for="description">説明:</label>
-            <textarea id="description" name="description"></textarea>
+            <textarea id="description" name="description" th:field="*{description}"></textarea>
             <br>
             <label for="status">ステータス:</label>
-            <select id="status" name="status">
+            <select id="status" name="status" th:field="*{status}">
                 <option value="TODO">TODO</option>
                 <option value="DOING">DOING</option>
                 <option value="DONE">DONE</option>
             </select>
             <br>
             <label for="due_date">期限:</label>
-            <input type="date" id="due_date" name="due_date">
+            <input type="date" id="due_date" name="due_date" th:field="*{dueDate}">
             <br>
             <button type="submit">登録</button>
         </form>
