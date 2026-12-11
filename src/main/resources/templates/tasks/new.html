@@ -11,7 +11,7 @@
     </header>
 
     <main>
-        <form action="/tasks" method="post">
+        <form action="/tasks" th:action="@{/tasks}" method="post" th:method="post">
             <label for="title">タスク名:</label>
             <input type="text" id="title" name="title" required>
             <br>
