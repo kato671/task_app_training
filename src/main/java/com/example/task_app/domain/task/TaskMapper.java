@@ -15,6 +15,7 @@ public interface TaskMapper {
     @Select("SELECT * FROM tasks WHERE id = #{taskId}")
     TaskEntity findById(int taskId);
 
-    @Insert("INSERT INTO tasks (title, description, status, due_date) VALUES (#{title}, #{description}, #{status}, #{dueDate})")
+    @Insert("INSERT INTO tasks (title, description, status, due_date)"
+            + "VALUES (#{title}, #{description}, #{status}, #{dueDate})")
     void insert(String title, String description, String status, LocalDate dueDate);
 }
