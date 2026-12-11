@@ -36,4 +36,10 @@ public class TaskController {
         return "tasks/detail";
 
     }
+
+    @GetMapping("/new")
+    public String create() {
+
+        return "tasks/new";
+    }
 }
