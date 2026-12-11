@@ -7,6 +7,7 @@
 <body>
 <h1>課題一覧</h1>
 <a href="../index.html" th:href="@{/}">トップページ</a>
+<a href="./new.html" th:href="@{/tasks/new}">作成</a>
 <p th:if="${errorMessage}" th:text="${errorMessage}" style="color: red;">
     (エラーメッセージ)
 </p>
