@@ -50,6 +50,6 @@ public class TaskController {
         }
 
         taskService.create(form.getTitle(), form.getDescription(), form.getStatus(), form.getDueDate());
-        return showList(model);
+        return "redirect:/tasks";
     }
 }
