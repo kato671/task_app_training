@@ -43,6 +43,7 @@ public class TaskController {
 
     @PostMapping
     public String create(TaskForm form, Model model) {
+        taskService.create(form.getTitle(), form.getDescription(), form.getStatus(), form.getDueDate());
         return showList(model);
     }
 }

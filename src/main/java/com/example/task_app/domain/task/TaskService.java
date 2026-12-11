@@ -3,6 +3,7 @@ package com.example.task_app.domain.task;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
+import java.time.LocalDate;
 import java.util.List;
 
 @Service
@@ -15,5 +16,9 @@ public class TaskService {
 
     public TaskEntity findById(int taskId) {
         return taskMapper.findById(taskId);
+    }
+
+    public void create(String title, String description, String status, LocalDate dueDate) {
+        taskMapper.insert(title, description, status, dueDate);
     }
 }
