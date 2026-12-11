@@ -1,15 +1,40 @@
 <!DOCTYPE html>
-<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<html lang="ja">
 <head>
-    <meta charset="UTF-8">
-    <title>トップページ | 課題管理アプリケーション</title>
+    <meta charset="UTF-8"> 
+    <title>タスク登録</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<h1>課題管理アプリケーション</h1>
-<ul>
-    <li>
-        <a href="./tasks/list.html" th:href="@{/tasks}">課題一覧</a>
-    </li>
-</ul>
+    <header>
+        <h1>タスク登録</h1>
+    </header>
+
+    <main>
+        <form action="/tasks" method="post">
+            <label for="task">タスク名:</label>
+            <input type="text" id="task" name="task" required>
+            <br>
+            <label for="description">説明:</label>
+            <textarea id="description" name="description"></textarea>
+            <br>
+            <label for="status">ステータス:</label>
+            <select id="status" name="status">
+                <option value="TODO">TODO</option>
+                <option value="DOING">DOING</option>
+                <option value="DONE">DONE</option>
+            </select>
+            <br>
+            <label for="due-date">期限:</label>
+            <input type="date" id="due-date" name="due-date">
+            <br>
+            <button type="submit">登録</button>
+        </form>
+    </main>
+
+    <footer>
+    </footer>
+
+    
 </body>
 </html>
