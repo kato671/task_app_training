@@ -13,10 +13,12 @@
     <main>
         <form action="/tasks" th:action="@{/tasks}" method="post" th:method="post" th:object="${taskForm}">
             <label for="title">タスク名:</label>
-            <input type="text" id="title" name="title" th:field="*{title}" required>
+            <input type="text" id="title" name="title" th:field="*{title}">
+            <p th:if="${#fields.hasErrors('title')}" th:errors="*{title}">(error)</p>
             <br>
             <label for="description">説明:</label>
             <textarea id="description" name="description" th:field="*{description}"></textarea>
+            <p th:if="${#fields.hasErrors('description')}" th:errors="*{description}">(error)</p>
             <br>
             <label for="status">ステータス:</label>
             <select id="status" name="status" th:field="*{status}">

@@ -5,6 +5,8 @@ import com.example.task_app.domain.task.TaskService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
+import org.springframework.validation.BindingResult;
+import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
@@ -42,7 +44,11 @@ public class TaskController {
     }
 
     @PostMapping
-    public String create(TaskForm form, Model model) {
+    public String create(@Validated TaskForm form, BindingResult bindingResult, Model model) {
+        if(bindingResult.hasErrors()) {
+            return showNew(form);
+        }
+
         taskService.create(form.getTitle(), form.getDescription(), form.getStatus(), form.getDueDate());
         return showList(model);
     }
