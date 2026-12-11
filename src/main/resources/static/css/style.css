@@ -33,20 +33,27 @@ label {
 }
 
 input[type="text"],
+input[type="date"],
+select,
 textarea {
-    max-width: 100%;
-    min-width: 100%;
+    width: 100%;
     padding: 10px;
     border: 1px solid #ccc;
     border-radius: 4px;
     font-size: 14px;
+    font-family: inherit;
     box-sizing: border-box;
     margin-bottom: 15px;
     transition: border-color 0.3s;
+    background-color: #fff;
+}
+textarea {
     resize: vertical;
 }
 
 input[type="text"]:focus,
+input[type="date"]:focus,
+select:focus,
 textarea:focus {
     border-color: #4a90e2;
     outline: none;
