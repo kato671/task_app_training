@@ -52,4 +52,11 @@ public class TaskController {
         taskService.create(form.getTitle(), form.getDescription(), form.getStatus(), form.getDueDate());
         return "redirect:/tasks";
     }
+
+    @GetMapping("/{taskId}/edit")
+    public String edit(@PathVariable("taskId") int taskId, Model model) {
+        TaskEntity task = taskService.findById(taskId);
+        model.addAttribute("task", task);
+        return "tasks/edit";
+    }
 }
