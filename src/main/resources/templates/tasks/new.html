@@ -11,6 +11,7 @@
     </header>
 
     <main>
+        <a href="./list.html" th:href="@{/tasks}">一覧に戻る</a>
         <form action="/tasks" th:action="@{/tasks}" method="post" th:method="post" th:object="${taskForm}">
             <label for="title">タスク名:</label>
             <input type="text" id="title" name="title" th:field="*{title}">
