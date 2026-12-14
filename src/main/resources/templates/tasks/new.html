@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8"> 
     <title>課題作成 | 課題管理アプリケーション</title>
-    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <link rel="stylesheet" th:href="@{/css/new.css}">
 </head>
 <body>
     <header>
@@ -31,7 +31,7 @@
             <input type="date" id="due_date" name="due_date" th:field="*{dueDate}">
             <p th:if="${#fields.hasErrors('dueDate')}" th:errors="*{dueDate}">(error)</p>
             <br>
-            <button type="submit">登録</button>
+            <button type="submit">作成</button>
         </form>
     </main>
 
