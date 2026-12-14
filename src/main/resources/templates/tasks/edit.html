@@ -12,8 +12,11 @@
     <main>
         <div>
             <h2 th:text="${task.title}">(title)</h2>
+            <label for="description">説明:</label>
             <p th:text="${task.description}">(description)</p>
+            <label for="status">ステータス:</label>
             <p th:text="${task.status}">(status)</p>
+            <label for="due_date">期限:</label>
             <p th:text="${task.dueDate}">(dueDate)</p>
         </div>
         <a th:href="@{/tasks/{taskId}(taskId=${task.id})}">戻る</a>

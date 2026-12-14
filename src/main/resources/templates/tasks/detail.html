@@ -15,9 +15,15 @@
     <a th:href="@{/tasks/{id}/edit(id=${task.id})}">更新</a>
     <div>
         <h2 th:text="${task.title}">(title)</h2>
-        <p th:text="${task.description}">(description)</p>
-        <p th:text="${task.status}">(status)</p>
-        <p th:text="${task.dueDate}">(dueDate)</p>
+
+        <label for="description">説明:</label>
+        <p id="description" th:text="${task.description}">(description)</p>
+
+        <label for="status">ステータス:</label>
+        <p id="status" th:text="${task.status}">(status)</p>
+
+        <label for="due_date">期限:</label>
+        <p id="due_date" th:text="${task.dueDate}">(dueDate)</p>
     </div>
     <form th:action="@{/tasks/{id}/delete(id=${task.id})}" method="post" onsubmit="return confirm('本当に削除しますか？');">
         <button type="submit">削除</button>
