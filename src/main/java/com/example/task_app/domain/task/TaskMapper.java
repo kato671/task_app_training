@@ -22,5 +22,5 @@ public interface TaskMapper {
 
     @Update("UPDATE tasks SET title=#{title}, description=#{description},"
             + "status=#{status}, due_date=#{dueDate} WHERE id=#{id}")
-    void update(String title, String description, String status, LocalDate dueDate);
+    void update(int id, String title, String description, String status, LocalDate dueDate);
 }

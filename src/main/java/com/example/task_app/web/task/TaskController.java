@@ -56,7 +56,26 @@ public class TaskController {
     @GetMapping("/{taskId}/edit")
     public String showEdit(@PathVariable("taskId") int taskId, Model model) {
         TaskEntity task = taskService.findById(taskId);
+
+        TaskForm form = new TaskForm();
+        form.setTitle(task.getTitle());
+        form.setDescription(task.getDescription());
+        form.setStatus(task.getStatus());
+        form.setDueDate(task.getDueDate());
+
+        model.addAttribute("taskForm", form);
         model.addAttribute("task", task);
         return "tasks/edit";
+    }
+
+    @PostMapping("/{taskId}/edit")
+    public String edit(@PathVariable("taskId") int taskId, @Validated TaskForm form, BindingResult bindingResult, Model model) {
+
+        if (bindingResult.hasErrors()) {
+            model.addAttribute("task", taskService.findById(taskId));
+            return "tasks/edit";
+        }
+        taskService.edit(taskId, form.getTitle(), form.getDescription(), form.getStatus(), form.getDueDate());
+        return "redirect:/tasks/" + taskId;
     }
 }
