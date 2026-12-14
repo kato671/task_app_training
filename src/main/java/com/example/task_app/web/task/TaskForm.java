@@ -10,10 +10,10 @@ import java.time.LocalDate;
 @Data
 public class TaskForm {
     @NotBlank
-    @Size(max = 100)
+    @Size(min = 1, max = 100, message = "1～100文字で入力して下さい。")
     private String title;
     @NotBlank
-    @Size(max = 100)
+    @Size(min = 1, max = 100, message = "1～100文字で入力して下さい。")
     private String description;
     private String status;
     @FutureOrPresent(message = "期限は今日以降の日付を指定してください")
