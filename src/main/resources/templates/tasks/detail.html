@@ -14,5 +14,8 @@
     <p th:text="${task.status}">(status)</p>
     <p th:text="${task.dueDate}">(dueDate)</p>
 </div>
+<form th:action="@{/tasks/{id}/delete(id=${task.id})}" method="post" onsubmit="return confirm('本当に削除しますか？');">
+    <button type="submit">削除</button>
+</form>
 </body>
 </html>
