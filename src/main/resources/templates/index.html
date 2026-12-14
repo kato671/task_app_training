@@ -5,12 +5,18 @@
     <title>トップページ | 課題管理アプリケーション</title>
     <link rel="stylesheet" th:href="@{/css/index.css}">
 </head>
+
+<header>
+    <h1>課題管理アプリケーション</h1>
+</header>
+
 <body>
-<h1>課題管理アプリケーション</h1>
-<ul>
-    <li>
-        <a href="./tasks/list.html" th:href="@{/tasks}">課題一覧</a>
-    </li>
-</ul>
+<main>
+    <ul>
+        <li>
+            <a href="./tasks/list.html" th:href="@{/tasks}">課題一覧</a>
+        </li>
+    </ul>
+</main>
 </body>
 </html>
