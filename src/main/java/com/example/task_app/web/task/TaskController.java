@@ -78,4 +78,10 @@ public class TaskController {
         taskService.edit(taskId, form.getTitle(), form.getDescription(), form.getStatus(), form.getDueDate());
         return "redirect:/tasks/" + taskId;
     }
+
+    @PostMapping("/{taskId}/delete")
+    public String delete(@PathVariable("taskId") int taskId) {
+        taskService.delete(taskId);
+        return "redirect:/tasks";
+    }
 }

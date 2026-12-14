@@ -1,9 +1,6 @@
 package com.example.task_app.domain.task;
 
-import org.apache.ibatis.annotations.Insert;
-import org.apache.ibatis.annotations.Mapper;
-import org.apache.ibatis.annotations.Select;
-import org.apache.ibatis.annotations.Update;
+import org.apache.ibatis.annotations.*;
 
 import java.time.LocalDate;
 import java.util.List;
@@ -23,4 +20,7 @@ public interface TaskMapper {
     @Update("UPDATE tasks SET title=#{title}, description=#{description},"
             + "status=#{status}, due_date=#{dueDate} WHERE id=#{id}")
     void update(int id, String title, String description, String status, LocalDate dueDate);
+
+    @Delete("DELETE FROM tasks WHERE id=#{id}")
+    void delete(int id);
 }

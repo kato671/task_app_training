@@ -25,4 +25,8 @@ public class TaskService {
     public void edit(int id, String title, String description, String status, LocalDate dueDate) {
         taskMapper.update(id, title, description, status, dueDate);
     }
+
+    public void delete(int id) {
+        taskMapper.delete(id);
+    }
 }
