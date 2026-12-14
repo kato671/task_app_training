@@ -5,18 +5,23 @@
     <title>課題詳細 | 課題管理アプリケーション</title>
     <link rel="stylesheet" th:href="@{/css/detail.css}">
 </head>
+<header>
+    <h1>課題詳細</h1>
+</header>
 <body>
-<h1>課題詳細</h1>
-<a href="./list.html" th:href="@{/tasks}">課題一覧に戻る</a>
-<a th:href="@{/tasks/{id}/edit(id=${task.id})}">更新</a>
-<div>
-    <h2 th:text="${task.title}">(title)</h2>
-    <p th:text="${task.description}">(description)</p>
-    <p th:text="${task.status}">(status)</p>
-    <p th:text="${task.dueDate}">(dueDate)</p>
-</div>
-<form th:action="@{/tasks/{id}/delete(id=${task.id})}" method="post" onsubmit="return confirm('本当に削除しますか？');">
-    <button type="submit">削除</button>
-</form>
+
+<main>
+    <a href="./list.html" th:href="@{/tasks}">課題一覧に戻る</a>
+    <a th:href="@{/tasks/{id}/edit(id=${task.id})}">更新</a>
+    <div>
+        <h2 th:text="${task.title}">(title)</h2>
+        <p th:text="${task.description}">(description)</p>
+        <p th:text="${task.status}">(status)</p>
+        <p th:text="${task.dueDate}">(dueDate)</p>
+    </div>
+    <form th:action="@{/tasks/{id}/delete(id=${task.id})}" method="post" onsubmit="return confirm('本当に削除しますか？');">
+        <button type="submit">削除</button>
+    </form>
+</main>
 </body>
 </html>

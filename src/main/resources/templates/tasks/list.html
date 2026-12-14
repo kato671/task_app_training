@@ -6,29 +6,34 @@
     <link rel="stylesheet" th:href="@{/css/list.css}">
 </head>
 <body>
-<h1>課題一覧</h1>
-<a href="../index.html" th:href="@{/}">トップページ</a>
-<a href="./new.html" th:href="@{/tasks/new}">作成</a>
-<p th:if="${errorMessage}" th:text="${errorMessage}" style="color: red;">
-    (エラーメッセージ)
-</p>
-<table>
-    <thead>
-    <tr>
-        <th>#</th>
-        <th>概要</th>
-    </tr>
-    </thead>
-    <tbody>
-    <tr th:each="task : ${taskList}">
-        <th th:text="${task.id}">(id)</th>
-        <td>
-            <a href="./detail.html" th:href="@{/tasks/{taskId}(taskId=${task.id})}" th:text="${task.title}">
-                (title)
-            </a>
-        </td>
-    </tr>
-    </tbody>
-</table>
+<header>
+    <h1>課題一覧</h1>
+</header>
+
+<main>
+    <a href="../index.html" th:href="@{/}">トップページ</a>
+    <a href="./new.html" th:href="@{/tasks/new}">作成</a>
+    <p th:if="${errorMessage}" th:text="${errorMessage}" style="color: red;">
+        (エラーメッセージ)
+    </p>
+    <table>
+        <thead>
+        <tr>
+            <th>#</th>
+            <th>概要</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="task : ${taskList}">
+            <th th:text="${task.id}">(id)</th>
+            <td>
+                <a href="./detail.html" th:href="@{/tasks/{taskId}(taskId=${task.id})}" th:text="${task.title}">
+                    (title)
+                </a>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</main>
 </body>
 </html>
