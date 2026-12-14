@@ -19,11 +19,11 @@ public class TaskService {
     }
 
     public void create(String title, String description, String status, LocalDate dueDate) {
-        taskMapper.insert(title, description, status, dueDate);
+        taskMapper.create(title, description, status, dueDate);
     }
 
     public void edit(int id, String title, String description, String status, LocalDate dueDate) {
-        taskMapper.update(id, title, description, status, dueDate);
+        taskMapper.edit(id, title, description, status, dueDate);
     }
 
     public void delete(int id) {
