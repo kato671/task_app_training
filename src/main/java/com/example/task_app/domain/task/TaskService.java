@@ -21,4 +21,8 @@ public class TaskService {
     public void create(String title, String description, String status, LocalDate dueDate) {
         taskMapper.insert(title, description, status, dueDate);
     }
+
+    public void edit(String title, String description, String status, LocalDate dueDate) {
+        taskMapper.update(title, description, status, dueDate);
+    }
 }
