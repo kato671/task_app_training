@@ -17,8 +17,10 @@ public class TaskController {
     private final TaskService taskService;
 
     @GetMapping
-    public String showList(Model model) {
-        model.addAttribute("taskList", taskService.findAll());
+    public String showList(TaskSearchForm form, Model model) {
+
+        model.addAttribute("taskList" ,taskService.search(form.getTitle(), form.getStatus()));
+
         return "tasks/list";
     }
 
