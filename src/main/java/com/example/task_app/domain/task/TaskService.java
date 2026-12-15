@@ -14,6 +14,10 @@ public class TaskService {
         return taskMapper.findAll();
     }
 
+    public List<TaskEntity> search(String title, String status) {
+        return taskMapper.search(title, status);
+    }
+
     public TaskEntity findById(int taskId) {
         return taskMapper.findById(taskId);
     }

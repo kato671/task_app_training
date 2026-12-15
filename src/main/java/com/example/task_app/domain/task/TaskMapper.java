@@ -10,6 +10,8 @@ public interface TaskMapper {
     @Select("SELECT * FROM tasks")
     List<TaskEntity> findAll();
 
+    List<TaskEntity> search(String title, String status);
+
     @Select("SELECT * FROM tasks WHERE id = #{taskId}")
     TaskEntity findById(int taskId);
 
