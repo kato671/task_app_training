@@ -21,6 +21,8 @@
         <tr>
             <th>#</th>
             <th>概要</th>
+            <th>進捗</th>
+            <th>期限</th>
         </tr>
         </thead>
         <tbody>
@@ -31,6 +33,8 @@
                     (title)
                 </a>
             </td>
+            <td th:text="${task.status}">(status)</td>
+            <td th:text="${task.dueDate}">(dueDate)</td>
         </tr>
         </tbody>
     </table>
