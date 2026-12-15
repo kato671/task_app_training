@@ -38,6 +38,17 @@
         </tr>
         </tbody>
     </table>
+    <form th:action="@{/tasks}" th:method="get" th:object="${taskSearchForm}">
+        <label for="title">タスク名:</label>
+        <input type="text" id="title" name="title" th:field="*{title}">
+        <select id="status" name="status" th:field="*{status}">
+            <option value="">すべて</option>
+            <option value="TODO">TODO</option>
+            <option value="DOING">DOING</option>
+            <option value="DONE">DONE</option>
+        </select>
+        <button type="submit">検索</button>
+    </form>
 </main>
 </body>
 </html>
