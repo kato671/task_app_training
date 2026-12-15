@@ -9,7 +9,7 @@ import org.springframework.format.annotation.DateTimeFormat;
 import java.time.LocalDate;
 
 @Data
-public class TaskForm {
+public class TaskCreateForm {
     @NotBlank
     @Size(min = 1, max = 100, message = "1～100文字で入力して下さい")
     private String title;
