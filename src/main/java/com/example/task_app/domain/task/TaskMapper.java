@@ -14,7 +14,7 @@ public interface TaskMapper {
 
     TaskEntity findById(int taskId);
 
-    void create(String title, String description, String status, LocalDate dueDate);
+    void create(TaskEntity task);
 
     void edit(int id, String title, String description, String status, LocalDate dueDate);
 

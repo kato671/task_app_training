@@ -33,4 +33,13 @@ public class TaskForm {
         form.setDueDate(task.getDueDate());
         return form;
     }
+
+    public TaskEntity toEntity() {
+        TaskEntity task = new TaskEntity();
+        task.setTitle(this.title);
+        task.setDescription(this.description);
+        task.setStatus(this.status);
+        task.setDueDate(this.dueDate);
+        return task;
+    }
 }

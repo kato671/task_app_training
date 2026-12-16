@@ -51,7 +51,7 @@ public class TaskController {
             return showNew(form);
         }
 
-        taskService.create(form.getTitle(), form.getDescription(), form.getStatus(), form.getDueDate());
+        taskService.create(form.toEntity());
         return "redirect:/tasks";
     }
 

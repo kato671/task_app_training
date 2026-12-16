@@ -22,8 +22,8 @@ public class TaskService {
         return taskMapper.findById(taskId);
     }
 
-    public void create(String title, String description, String status, LocalDate dueDate) {
-        taskMapper.create(title, description, status, dueDate);
+    public void create(TaskEntity task) {
+        taskMapper.create(task);
     }
 
     public void edit(int id, String title, String description, String status, LocalDate dueDate) {
