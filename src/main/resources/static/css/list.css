@@ -66,3 +66,9 @@ button {
 button:hover {
     background-color: #357abd;
 }
+
+.overdue {
+    background-color: #ffe0e0;
+    color: #c00;
+    font-weight: bold;
+}

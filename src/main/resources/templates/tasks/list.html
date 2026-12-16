@@ -34,7 +34,7 @@
                 </a>
             </td>
             <td th:text="${task.status}">(status)</td>
-            <td th:text="${task.dueDate}">(dueDate)</td>
+            <td th:text="${task.dueDate}" th:classappend="${task.overdue} ? 'overdue'">(dueDate)</td>
         </tr>
         </tbody>
     </table>

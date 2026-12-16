@@ -17,4 +17,10 @@ public class TaskEntity {
     private String status;
     private LocalDate dueDate;
     private LocalDateTime createdAt;
+
+    public boolean isOverdue() {
+        return dueDate != null
+                && dueDate.isBefore(LocalDate.now())
+                && !"DONE".equals(status);
+    }
 }
