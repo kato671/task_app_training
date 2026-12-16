@@ -1,10 +1,12 @@
 package com.example.task_app.web.task;
 
+import com.example.task_app.domain.task.TaskEntity;
 import jakarta.validation.constraints.FutureOrPresent;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
 import lombok.Data;
 import org.springframework.format.annotation.DateTimeFormat;
+import org.springframework.scheduling.config.Task;
 
 import java.time.LocalDate;
 
@@ -23,4 +25,13 @@ public class TaskForm {
     @FutureOrPresent(message = "期限は今日以降の日付を指定してください")
     @DateTimeFormat(pattern = "yyyy-MM-dd")
     private LocalDate dueDate;
+
+    public static TaskForm fromEntity(TaskEntity task) {
+        TaskForm form = new TaskForm();
+        form.setTitle(task.getTitle());
+        form.setDescription(task.getDescription());
+        form.setStatus(task.getStatus());
+        form.setDueDate(task.getDueDate());
+        return form;
+    }
 }

@@ -58,14 +58,9 @@ public class TaskController {
     @GetMapping("/{taskId}/edit")
     public String showEdit(@PathVariable("taskId") int taskId, Model model) {
         TaskEntity task = taskService.findById(taskId);
-        model.addAttribute("task", task);
 
-        TaskForm form = new TaskForm();
-        form.setTitle(task.getTitle());
-        form.setDescription(task.getDescription());
-        form.setStatus(task.getStatus());
-        form.setDueDate(task.getDueDate());
-        model.addAttribute("taskForm", form);
+        model.addAttribute("task", task);
+        model.addAttribute("taskForm", TaskForm.fromEntity(task));
 
         return "tasks/edit";
     }
