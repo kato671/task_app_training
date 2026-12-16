@@ -5,6 +5,10 @@
 
 <mapper namespace="com.example.task_app.domain.task.TaskMapper">
 
+    <select id="findAll" resultType="com.example.task_app.domain.task.TaskEntity">
+        SELECT * FROM tasks
+    </select>
+
     <select id="search" resultType="com.example.task_app.domain.task.TaskEntity">
         SELECT * FROM tasks
         <where>
@@ -17,5 +21,23 @@
         </where>
         ORDER BY id
     </select>
+
+    <select id="findById" resultType="com.example.task_app.domain.task.TaskEntity">
+        SELECT * FROM tasks WHERE id = #{taskId}
+    </select>
+
+    <insert id="create">
+        INSERT INTO tasks (title, description, status, due_date)
+        VALUES (#{title}, #{description}, #{status}, #{dueDate})
+    </insert>
+
+    <update id="edit">
+        UPDATE tasks
+        SET title=#{title}, description=#{description}, status=#{status}, due_date=#{dueDate} WHERE id=#{id}
+    </update>
+
+    <delete id="delete">
+        DELETE FROM tasks WHERE id=#{id}
+    </delete>
 
 </mapper>
