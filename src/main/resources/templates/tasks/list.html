@@ -33,7 +33,7 @@
                     (title)
                 </a>
             </td>
-            <td th:text="${task.status}">(status)</td>
+            <td th:text="${task.status}" th:classappend="${task.overdue} ? 'overdue'">(status)</td>
             <td th:text="${task.dueDate}" th:classappend="${task.overdue} ? 'overdue'">(dueDate)</td>
         </tr>
         </tbody>
