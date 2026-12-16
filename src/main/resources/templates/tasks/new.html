@@ -29,8 +29,7 @@
             </select>
             <br>
             <label for="due_date">期限:</label>
-            <input type="date" id="due_date" name="due_date" th:field="*{dueDate}" th:min="${#temporals.format(#temporals.createToday(), 'yyyy-MM-dd')}">
-            <p th:if="${#fields.hasErrors('dueDate')}" th:errors="*{dueDate}">(error)</p>
+            <input type="date" id="due_date" name="due_date" th:field="*{dueDate}">
             <br>
             <button type="submit">作成</button>
         </form>
