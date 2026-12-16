@@ -19,7 +19,11 @@
                 AND status = #{status}
             </if>
         </where>
-        ORDER BY id
+        ORDER BY
+        <choose>
+            <when test="sort == 'dueDate'">due_date, id</when>
+            <otherwise>id</otherwise>
+        </choose>
     </select>
 
     <select id="findById" resultType="com.example.task_app.domain.task.TaskEntity">

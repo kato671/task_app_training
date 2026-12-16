@@ -6,4 +6,5 @@ import lombok.Data;
 public class SearchForm {
     private String title;
     private String status;
+    private String sort;
 }

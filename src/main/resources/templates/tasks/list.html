@@ -19,10 +19,14 @@
     <table>
         <thead>
         <tr>
-            <th>#</th>
+            <th>
+                <a th:href="@{/tasks(title=${searchForm.title}, status=${searchForm.status})}">作成順</a>
+            </th>
             <th>タスク名</th>
             <th>進捗</th>
-            <th>期限</th>
+            <th>
+                <a th:href="@{/tasks(title=${searchForm.title}, status=${searchForm.status}, sort='dueDate')}">期限</a>
+            </th>
         </tr>
         </thead>
         <tbody>

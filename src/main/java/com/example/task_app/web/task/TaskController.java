@@ -19,7 +19,7 @@ public class TaskController {
     @GetMapping
     public String showList(SearchForm form, Model model) {
 
-        model.addAttribute("taskList" ,taskService.search(form.getTitle(), form.getStatus()));
+        model.addAttribute("taskList" ,taskService.search(form.getTitle(), form.getStatus(), form.getSort()));
 
         return "tasks/list";
     }
