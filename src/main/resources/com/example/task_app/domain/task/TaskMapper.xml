@@ -33,7 +33,8 @@
 
     <update id="edit">
         UPDATE tasks
-        SET title=#{title}, description=#{description}, status=#{status}, due_date=#{dueDate} WHERE id=#{id}
+        SET title=#{task.title}, description=#{task.description},
+        status=#{task.status}, due_date=#{task.dueDate} WHERE id=#{id}
     </update>
 
     <delete id="delete">

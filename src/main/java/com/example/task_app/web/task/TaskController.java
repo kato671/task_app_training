@@ -72,7 +72,7 @@ public class TaskController {
             model.addAttribute("task", taskService.findById(taskId));
             return "tasks/edit";
         }
-        taskService.edit(taskId, form.getTitle(), form.getDescription(), form.getStatus(), form.getDueDate());
+        taskService.edit(taskId, form.toEntity());
         return "redirect:/tasks/" + taskId;
     }
 
