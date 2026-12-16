@@ -17,7 +17,7 @@ public class TaskController {
     private final TaskService taskService;
 
     @GetMapping
-    public String showList(TaskSearchForm form, Model model) {
+    public String showList(SearchForm form, Model model) {
 
         model.addAttribute("taskList" ,taskService.search(form.getTitle(), form.getStatus()));
 
@@ -40,13 +40,13 @@ public class TaskController {
     }
 
     @GetMapping("/new")
-    public String showNew(@ModelAttribute TaskCreateForm form) {
+    public String showNew(@ModelAttribute TaskForm form) {
 
         return "tasks/new";
     }
 
     @PostMapping
-    public String create(@Validated TaskCreateForm form, BindingResult bindingResult, Model model) {
+    public String create(@Validated TaskForm form, BindingResult bindingResult, Model model) {
         if(bindingResult.hasErrors()) {
             return showNew(form);
         }
@@ -60,7 +60,7 @@ public class TaskController {
         TaskEntity task = taskService.findById(taskId);
         model.addAttribute("task", task);
 
-        TaskCreateForm form = new TaskCreateForm();
+        TaskForm form = new TaskForm();
         form.setTitle(task.getTitle());
         form.setDescription(task.getDescription());
         form.setStatus(task.getStatus());
@@ -71,7 +71,7 @@ public class TaskController {
     }
 
     @PostMapping("/{taskId}/edit")
-    public String edit(@PathVariable("taskId") int taskId, @Validated TaskCreateForm form, BindingResult bindingResult, Model model) {
+    public String edit(@PathVariable("taskId") int taskId, @Validated TaskForm form, BindingResult bindingResult, Model model) {
 
         if (bindingResult.hasErrors()) {
             model.addAttribute("task", taskService.findById(taskId));

@@ -10,7 +10,7 @@ public interface TaskMapper {
 
     List<TaskEntity> findAll();
 
-    List<TaskEntity> search(String title, String status);
+    List<TaskEntity> search(@Param("title") String title, @Param("status") String status);
 
     TaskEntity findById(int taskId);
 
